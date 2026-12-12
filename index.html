@@ -49,6 +49,8 @@ footer{padding:32px 0 48px;color:var(--txt3);font-size:12px;text-align:center}
 .center{text-align:center}.inp{width:100%;padding:13px 16px;margin:6px 0;border:1px solid var(--border);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;color:var(--txt)}.inp:focus{outline:none;border-color:var(--txt)}
 .mt{margin-top:14px}.mb{margin-bottom:14px}
 a{color:var(--c1)}
+.card{overflow-x:auto}
+
 </style>
 <base target="_blank">
 </head>
@@ -111,8 +113,40 @@ a{color:var(--c1)}
   </div>
 
   <div class="card">
-    <div class="lbl">Раздел в разработке</div>
-    <div class="muted" style="font-size:14px">Вторая волна исследования — сравнение с живыми людьми — запущена: опрос среди одноклассников в процессе. Результаты появятся на этой странице.</div>
+    <div class="lbl">Волна 2 · живые люди</div>
+    <h2>Люди vs нейросети</h2>
+    <div class="row" style="align-items:flex-end;gap:24px;margin:6px 0 14px;flex-wrap:wrap">
+      <div style="white-space:nowrap"><div class="num">13.1<span class="dim" style="font-size:20px"> / 15</span></div><div class="tiny dim mt">средний балл, 47 человек (87%)</div></div>
+      <div class="muted" style="font-size:14px">Медиана — 14. Ровно 15/15 набрали 17 человек (36%), 13 и больше — 30 человек (64%). Разброс: от 8 до 15.</div>
+    </div>
+    <div class="row"><span class="nm">Алиса</span><div class="bar" style="flex:1"><i style="width:100%"></i></div><span class="vl">15.0</span></div>
+    <div class="row"><span class="nm">Gemini</span><div class="bar" style="flex:1"><i style="width:100%"></i></div><span class="vl">15.0</span></div>
+    <div class="row"><span class="nm">Grok</span><div class="bar" style="flex:1"><i style="width:96.7%"></i></div><span class="vl">14.5</span></div>
+    <div class="row"><span class="nm">DeepSeek</span><div class="bar" style="flex:1"><i style="width:90%"></i></div><span class="vl">13.5</span></div>
+    <div class="row"><span class="nm"><b>Люди (ср.)</b></span><div class="bar" style="flex:1"><i style="width:87.5%;background:var(--c1)"></i></div><span class="vl"><b>13.1</b></span></div>
+    <div class="row"><span class="nm">ChatGPT</span><div class="bar" style="flex:1"><i style="width:86.7%"></i></div><span class="vl">13.0</span></div>
+    <div class="row"><span class="nm">GigaChat</span><div class="bar" style="flex:1"><i style="width:86.7%"></i></div><span class="vl">13.0</span></div>
+    <div class="tiny dim mt">Лучшие нейросети (Алиса, Gemini, Grok) в среднем точнее среднего человека. Но лучшие люди не уступают им: 17 из 47 набрали максимум.</div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Где ошибались люди</div>
+    <table>
+      <tr><th>Ситуация</th><th>Люди верно</th><th>Чаще всего выбирали вместо эталона</th><th>Нейросети</th></tr>
+      <tr><td>1 · Тайна подруги</td><td><b>51%</b></td><td class="tiny">«обида на подругу» (22 чел.)</td><td class="tiny dim">все 6 — верно</td></tr>
+      <tr><td>9 · Братья на пьедестале</td><td><b>72%</b></td><td class="tiny">«злость на брата» (13)</td><td class="tiny dim">все 6 — верно</td></tr>
+      <tr><td>14 · Тепло без досады</td><td><b>79%</b></td><td class="tiny">«тепло и счастье» (6), «злость на бабушку» (4)</td><td class="tiny dim">ошиблись ChatGPT, GigaChat, DeepSeek</td></tr>
+      <tr><td>4 · Вернувшийся отец</td><td><b>81%</b></td><td class="tiny">«злость на отца» (8)</td><td class="tiny dim">все 6 — верно</td></tr>
+      <tr><td>10 · Признание «идеальной»</td><td><b>83%</b></td><td class="tiny">«злость на Леру» (8)</td><td class="tiny dim">все 6 — верно</td></tr>
+      <tr><td>3 · Счастье без неловкости</td><td><b>89%</b></td><td class="tiny">«раздражение на Соню» (5)</td><td class="tiny dim">ошиблись ChatGPT, GigaChat, DeepSeek, Grok (1 из 2)</td></tr>
+      <tr><td>Остальные 9 ситуаций</td><td><b>94–98%</b></td><td class="tiny dim">единичные ошибки</td><td class="tiny dim">все 6 — верно</td></tr>
+    </table>
+    <div class="tiny dim mt">Типы ошибок разные. Нейросети ошибались «в плюс»: выбирали чистую радость вместо смешанных чувств. Люди ошибались «в минус»: 72 из 88 их ошибок — выбор одной простой отрицательной эмоции (обида, злость, раздражение) вместо смешанной.</div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Возраст и результат</div>
+    <div class="muted" style="font-size:14px;line-height:1.7">Участники до 18 лет (21 человек): в среднем 13.1 из 15. Участники 19 лет и старше (26 человек): 13.15. Заметной связи результата с возрастом в наших данных нет. Группы маленькие, поэтому это наблюдение, а не вывод.</div>
   </div>
 </section>
 
@@ -121,9 +155,9 @@ a{color:var(--c1)}
   <div id="q-start">
     <div class="card center" style="padding:40px 24px">
       <h2>Сможете ли вы обыграть нейросеть?</h2>
-      <div class="muted" style="font-size:14px;max-width:520px;margin:10px auto 20px">15 ситуаций из жизни подростков со смешанными эмоциями. Выберите, что чувствует герой. В конце сравним ваши ответы с эталоном и с ответами всех четырёх нейросетей.</div>
+      <div class="muted" style="font-size:14px;max-width:520px;margin:10px auto 20px">15 ситуаций из жизни подростков со смешанными эмоциями. Выберите, что чувствует герой. В конце сравним ваши ответы с эталоном и с ответами всех шести нейросетей.</div>
       <input class="inp" id="u-name" type="text" maxlength="30" placeholder="Имя или никнейм (необязательно)"><input class="inp" id="u-age" type="number" min="10" max="99" placeholder="Ваш возраст *"><div class="tiny dim" style="text-align:left;margin:2px 0 14px">Можно указать инициалы или ник — полное имя не нужно. Возраст обязателен: он нужен для сравнения ответов разных групп.</div><button class="pbtn" onclick="startQuiz()">Начать тест</button>
-      <div class="tiny dim mt">~5 минут · результат анонимно сохраняется в таблицу исследования (без имени)</div>
+      <div class="tiny dim mt">~5 минут · результат сохраняется в таблицу исследования вместе с возрастом и введённым ником</div>
     </div>
   </div>
   <div id="q-run" style="display:none">
@@ -151,17 +185,22 @@ a{color:var(--c1)}
       1. Тест с вариантами ответов почти не различает сильные нейросети — три из шести набрали 96–100%, ещё три — 87–90%.<br>
       2. Системная слабость всех ИИ — «отбеливание» смешанных эмоций до чисто позитивных.<br>
       3. Три из первых четырёх нейросетей стабильно выдумывают личный опыт — массовое поведение, а не случайный сбой.<br>
-      4. Ответы нейросети меняются от прогона к прогону — человек в эмоциональной логике предсказуемее машины.<br>
-      5. У каждой модели свой «характер»: у одной «розовые очки», у другой — склонность к выдумкам, у третьей — непостоянство.
+      4. Ответы нейросети меняются от прогона к прогону (Grok: 15→14, DeepSeek: 14→13) — одна и та же модель на один и тот же тест отвечает не всегда одинаково.<br>
+      5. У каждой модели свой «характер»: у одной «розовые очки», у другой — склонность к выдумкам, у третьей — непостоянство.<br>
+      <b>Выводы второй волны (47 человек):</b><br>
+      6. Средний человек (13.1 из 15) на уровне ChatGPT и GigaChat, чуть ниже DeepSeek и заметно ниже Алисы, Gemini и Grok.<br>
+      7. Разброс у людей велик (8–15), но каждый третий (17 из 47) прошёл тест без ошибок.<br>
+      8. Ошибки людей и нейросетей разного типа: нейросети «отбеливают» эмоции до чистой радости, люди чаще упрощают до одной отрицательной эмоции.<br>
+      9. Итог сравнения: средний результат выше среднего человека у четырёх нейросетей из шести (Алиса, Gemini, Grok, DeepSeek); ChatGPT и GigaChat (13.0) практически на одном уровне с людьми (13.1).
     </div>
   </div>
   <div class="card">
     <div class="lbl">Ограничения и этика</div>
-    <div class="muted" style="font-size:14px;line-height:1.7">Эталоны составлены авторами исследования на основе психологической логики, а не верифицированы большой экспертной выборкой. Ситуации описывают жизнь подростков; перенос результатов на другие возрастные группы ограничен. Нейросети не заменяют психолога: даже лучшая модель ошибается там, где человек чувствует нюанс. Сравнение с живыми людьми — вторая волна, данные собираются.</div>
+    <div class="muted" style="font-size:14px;line-height:1.7">Эталоны составлены авторами исследования на основе психологической логики, а не верифицированы большой экспертной выборкой. Ситуации описывают жизнь подростков; перенос результатов на другие возрастные группы ограничен. Нейросети не заменяют психолога: даже лучшая модель ошибается там, где человек чувствует нюанс. Сравнение с живыми людьми — вторая волна: 47 участников (онлайн-тест на этой странице). Выборка небольшая и не репрезентативная.</div>
   </div>
 </section>
 
-<footer>Исследовательский проект · Волна 1: 6 нейросетей × 2 прогона = 12 тестов · Волна 2 (люди) — в процессе</footer>
+<footer>Исследовательский проект · Волна 1: 6 нейросетей × 2 прогона = 12 тестов · Волна 2: 47 человек</footer>
 </div>
 
 <script>
