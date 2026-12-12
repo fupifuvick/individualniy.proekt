@@ -190,6 +190,32 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
   window.scrollTo({top:0,behavior:"smooth"});
 });
 
+// ВСТАВЬТЕ СЮДА ССЫЛКУ НОВОГО СКРИПТА (заканчивается на /exec):
+const SHEET_URL="https://script.google.com/macros/s/AKfycbyADZrzz-oy2xDy8t3vsqbySnll8yTrIIvMYMUvY5KXRXL9YUnxzRD9WwV8Cp4qndN-qQ/exec";
+
+function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function setSave(t){var el=document.getElementById("save-status");if(el)el.innerHTML=t;}
+async function trySend(payload){
+  const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),15000);
+  try{
+    const r=await fetch(SHEET_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),signal:ctrl.signal});
+    const j=await r.json();
+    return !!(j&&j.ok);
+  }catch(e){return false;}
+  finally{clearTimeout(tm);}
+}
+async function submitResult(payload){
+  if(!SHEET_URL){setSave("<b>не сохранён</b>: не указан адрес таблицы");return;}
+  setSave("сохраняется…");
+  for(let i=0;i<3;i++){
+    if(await trySend(payload)){setSave("сохранён для второй волны исследования ✓");return;}
+    await new Promise(function(r){setTimeout(r,1500*(i+1));});
+  }
+  setSave('<b>не удалось сохранить</b> · <a href="#" id="retry-save">отправить ещё раз</a>');
+  var a=document.getElementById("retry-save");
+  if(a)a.onclick=function(ev){ev.preventDefault();submitResult(payload);};
+}
+
 let U_NAME="",U_AGE="";
 function startQuiz(){
   var ag=document.getElementById("u-age").value;
@@ -217,13 +243,7 @@ function showQ(){
 
 function showRes(){
   document.getElementById("q-run").style.display="none";
-  try{
-    fetch("https://script.google.com/macros/s/AKfycbzotdxmfRY82jUpz2dplVE6-nZsdqGf8CwGdM8n_72MYUW0m2zqMZpI4fXbALBuK6W2/exec",{
-      method:"POST",
-      headers:{"Content-Type":"text/plain"},
-      body:JSON.stringify({name:U_NAME,age:U_AGE,score:ans.filter((a,i)=>a===DATA[i].a).length,total:15,answers:ans})
-    });
-  }catch(e){}
+  const payload={id:newId(),name:U_NAME,age:U_AGE,answers:ans.slice()};
   let score=0;ans.forEach((a,i)=>{if(a===DATA[i].a)score++;});
   const pct=Math.round(score/15*100);
   const agree={};
@@ -238,7 +258,7 @@ function showRes(){
   h+='<div class="lbl">Ваш результат</div>';
   h+='<div class="num">'+score+'<span class="dim" style="font-size:22px"> / 15</span></div>';
   h+='<div class="muted" style="font-size:14px;margin:10px 0 6px;max-width:480px;margin-left:auto;margin-right:auto">'+comment+'</div>';
-  h+='<div class="tiny dim">Для сравнения: ChatGPT — 13 · Grok — 14.5 · Gemini — 15 · Алиса — 15</div><div class="tiny dim mt">'+(U_NAME?U_NAME+", в":"В")+'аш результат сохранён для второй волны исследования · возраст: '+U_AGE+'</div></div>';
+  h+='<div class="tiny dim">Для сравнения: ChatGPT — 13 · Grok — 14.5 · Gemini — 15 · Алиса — 15</div><div class="tiny dim mt">'+(U_NAME?U_NAME+", в":"В")+'аш результат <span id="save-status">отправляется…</span> · возраст: '+U_AGE+'</div></div>';
 
   h+='<div class="card"><h2>Ваше сходство с нейросетями</h2>';
   h+='<div class="mb" style="font-size:14px">Ближе всего к вам отвечала: <span class="chip '+AIC[bestK]+'">'+AIN[bestK]+'</span> <span class="dim tiny">('+agree[bestK]+'% совпадений)</span></div>';
@@ -265,6 +285,7 @@ function showRes(){
 
   document.getElementById("q-done").style.display="block";
   document.getElementById("q-done").innerHTML=h;
+  submitResult(payload);
   window.scrollTo({top:0,behavior:"smooth"});
 }
 </script>
